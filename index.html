@@ -24,168 +24,155 @@
 <meta name="twitter:title" content="The Key Jar LLC">
 <meta name="twitter:description" content="Independent help for governments working through their digital transformations and technology evolutions to serve people better.">
 <meta name="twitter:image" content="https://thekeyjar.com/images/keyjar-hero.jpg">
+<link rel="preload" href="fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root {
-    --ink: #1B2A3D;
-    --brass: #B8894C;
-    --paper: #F6F1E7;
-    --charcoal: #2B2620;
-    --slate: #5C6570;
-  }
+  @font-face{font-family:"Jost";font-weight:400;font-style:normal;font-display:swap;src:url("fonts/jost-latin-400-normal.woff2") format("woff2")}
+  @font-face{font-family:"Jost";font-weight:500;font-style:normal;font-display:swap;src:url("fonts/jost-latin-500-normal.woff2") format("woff2")}
+  @font-face{font-family:"Lato";font-weight:400;font-style:normal;font-display:swap;src:url("fonts/lato-latin-400-normal.woff2") format("woff2")}
 
-* { box-sizing: border-box; }
+  :root {
+    --paper: #FAFAFA;
+    --ink: #23282F;
+    --text: #3B3F46;
+    --muted: #6F6F74;
+    --orange: #C9722A;
+    --link: #9A4F17;
+    --link-hover: #6E3710;
+    --rule: #E3E3E1;
+    --display: "Jost", Futura, "Century Gothic", sans-serif;
+    --pad: 24px;
+  }
+  * { box-sizing: border-box; }
   body {
     margin: 0;
     background: var(--paper);
-    color: var(--charcoal);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 17px;
+    color: var(--text);
+    font-family: "Lato", "Gill Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 16.5px;
     line-height: 1.6;
   }
-  .wrap {
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 0 20px;
-  }
-  nav.top {
-    padding: 32px 20px 8px;
-    font-size: 15px;
-  }
-  nav.top a {
-    color: #111111;
-    text-decoration: none;
-    font-weight: 600;
-  }
-  nav.top a:hover { text-decoration: underline; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--pad); }
+  a { color: var(--link); }
+  a:hover { color: var(--link-hover); }
 
-  .mark {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .mark svg { width: 28px; height: 28px; }
-
-  .eyebrow {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 0.14em;
+  header.wrap { padding-top: 32px; padding-bottom: 32px; }
+  .wordmark {
+    margin: 0 0 24px;
+    font-family: var(--display);
+    font-size: 13px;
+    letter-spacing: 0.3em;
     text-transform: uppercase;
-    color: var(--brass);
+    color: var(--ink);
   }
-
-
+  .hero { display: flex; gap: 20px; align-items: center; justify-content: space-between; }
   h1 {
+    margin: 0;
+    max-width: 760px;
+    font-family: var(--display);
+    font-weight: 400;
     font-size: 30px;
-    line-height: 1.35;
-    margin: 24px 0;
-    font-weight: 500;
+    line-height: 1.15;
+    color: var(--orange);
   }
+  .stack { flex: none; display: block; width: 56px; height: auto; align-self: flex-start; margin-top: 6px; }
+  .stack *, .onekey * { vector-effect: non-scaling-stroke; }
+
+  .section-inner { max-width: 1200px; margin: 0 auto; padding: 40px var(--pad); border-top: 1px solid var(--rule); }
   h2 {
-    font-size: 20px;
-    margin: 0 0 10px;
-    font-weight: 700;
+    margin: 0 0 20px;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1.2;
+    color: var(--ink);
   }
-  h3 {
-    font-size: 17px;
-    margin: 0 0 6px;
-    font-weight: 700;
-  }
-  p { margin: 0 0 14px; }
-  a { color: #1a5fb4; }
-  a:hover { text-decoration: none; }
+  p { margin: 0 0 16px; }
+  .prose p:last-child { margin-bottom: 0; }
+  .prose { max-width: 720px; font-size: 16.5px; line-height: 1.6; }
 
-  section {
-    padding: 16px 0;
-  }
-  section + section {
-    border-top: 1px solid #e3e3e3;
-  }
+  .bio::after { content: ""; display: block; clear: both; }
+  .photo { float: left; width: 72px; margin: 4px 16px 8px 0; border-radius: 6px; }
+  .photo img { display: block; width: 100%; height: auto; border-radius: 6px; }
 
-  ul {
-    margin: -0.5em 0 0 2em;
-    padding: 0;  
-  }
+  .contact { font-size: 18px; line-height: 1.8; }
+  .contact p { margin: 0 0 24px; }
+  .onekey { display: block; width: 64px; height: auto; }
 
-  .photo {
-    float: left;
-    width: 96px;
-    margin: 2px 16px 6px 0;
-    border-radius: 6px;
-  }
-  .photo img {
-    display: block;
-    width: 100%;
-    border-radius: 6px;
-  }
+  footer .wrap { padding-top: 20px; padding-bottom: 32px; }
+  .legal { border-top: 1px solid var(--rule); padding-top: 20px; font-size: 12px; line-height: 1.6; color: var(--muted); }
+  .legal p { margin: 0; }
+  .legal p + p { margin-top: 4px; }
 
-  .eyebrow {
-    font-size: 16px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: #666666;
-    margin-top: 1px;
+  @media (min-width: 800px) {
+    :root { --pad: 64px; }
+    body { font-size: 18px; }
+    header.wrap { padding-top: 72px; padding-bottom: 32px; }
+    .wordmark { font-size: 15px; letter-spacing: 0.33em; margin-bottom: 28px; }
+    .hero { gap: 64px; }
+    h1 { font-size: clamp(36px, 4.6vw, 52px); }
+    .stack { width: 95px; align-self: center; margin-top: 0; }
+    .section-inner { padding-top: 56px; padding-bottom: 56px; }
+    h2 { font-size: 32px; margin-bottom: 24px; }
+    .prose { font-size: 18px; }
+    .prose p { margin-bottom: 20px; }
+    .prose p:last-child { margin-bottom: 0; }
+    .photo { width: 96px; margin-right: 24px; }
+    .contact { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; font-size: 20px; }
+    .contact p { margin: 0; }
+    footer .wrap { padding-bottom: 48px; }
+    .legal { font-size: 12px; padding-top: 24px; }
   }
-
-  /* Kept in the page on purpose, just not shown right now.
-     Remove the "hidden" class (or delete this rule) to bring it back. */
-  .hidden { display: none; }
-
-  footer.wrap {
-    padding: 24px 20px 48px;
-    font-size: 14px;
-    color: #666666;
-    border-top: 1px solid #e3e3e3;
-    margin-top: 8px;
-  }
-  footer.wrap a { color: #666666; }
 </style>
 </head>
 <body>
-  <nav class="top wrap">
-  <div class="mark">
-    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="16" cy="24" r="9" stroke="#B8894C" stroke-width="2.5"/>
-      <path d="M24 24H43M43 24V16M35 24V19" stroke="#B8894C" stroke-width="2.5" stroke-linecap="round"/>
-    </svg>
-    <span class="eyebrow">The Key Jar LLC</span>
-  </div>
-  </nav>
+  <header class="wrap">
+    <p class="wordmark">The Key Jar LLC</p>
+    <div class="hero">
+      <h1>Independent help for governments working through their digital transformations and technology evolutions to serve people better.</h1>
+      <svg class="stack" role="img" aria-label="Five keys" viewBox="0 0 64 156" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(0 0.0) matrix(0 1 1 0 0 0)" stroke="#A3A9B1"><circle cx="12" cy="12" r="9"/><path d="M12 21v39M12 46h9M12 54h6"/></g><g transform="translate(0 32.5) matrix(0 1 1 0 0 0)" stroke="#A3A9B1"><circle cx="12" cy="12" r="9"/><path d="M12 21v39M12 44h6M12 56h6"/></g><g transform="translate(0 65.0) matrix(0 1 1 0 0 0)" stroke="#A3A9B1"><circle cx="12" cy="12" r="9"/><path d="M12 21v39M12 42h8M12 56h9"/></g><g transform="translate(0 97.5) matrix(0 1 1 0 0 0)" stroke="#A3A9B1"><circle cx="12" cy="12" r="9"/><path d="M12 21v39M12 51h9M12 57h6"/></g><g transform="translate(0 130.0) matrix(0 1 1 0 0 0)" stroke="#C9722A"><circle cx="12" cy="12" r="9"/><path d="M12 21v39M12 46h8M12 54h8"/></g></svg>
+    </div>
+  </header>
 
-  <div class="wrap">
-    <h1>Independent help for governments working through their digital transformations and technology evolutions to serve people better.</h1>
-  </div>
-
-  <div class="wrap">
+  <main>
     <section>
-      <h2>What I do</h2>
-        <p>I provide short- and long-term hands-on and advisory support to public sector executives, senior officials, and other institutional leaders grappling with how to deliver on their mandates and build public trust in their governments' systems and services. The work spans technology, organizational, structural, and cultural assessment and change to improve practices and outcomes; tech capacity-building, procurement, and governance advice and review; crash courses in starting, building, and improving digital service teams; and service delivery crisis simulation and readiness.
-          </ul>
-        </p>
-    </section>
-
-    <section>
-      <h2>Hi</h2>
-      <div class="photo">
-        <img src="images/aaron.jpg" alt="Aaron Snow">
+      <div class="section-inner">
+        <h2>What I do</h2>
+        <div class="prose"><p>I provide short- and long-term hands-on and advisory support to public sector executives, senior officials, and other institutional leaders grappling with how to deliver on their mandates and build public trust in their governments' systems and services. The work spans technology, organizational, structural, and cultural assessment and change to improve practices and outcomes; tech capacity-building, procurement, and governance advice and review; crash courses in starting, building, and improving digital service teams; and service delivery crisis simulation and readiness.</p></div>
       </div>
-      <p>I'm Aaron Snow. I built and led digital service teams for two governments. In 2014 I co-founded and then led <a href="https://en.wikipedia.org/wiki/18F">18F</a>, the US government's in-house technology and design consultancy, and helped create and was the first Deputy Commissioner of the <a href="https://tts.gsa.gov">Technology Transformation Service</a>. From 2018-2021 I was the first CEO of the Government of Canada's <a href="https://aaronsnow.net/2021/10/13/the-canadian-digital-service-chapter-1.html">Canadian Digital Service</a>.</p>
-      <p>I spent last year as a Principal Advisor for <a href="https://aws.amazon.com/">AWS</a>, helping senior executives in governments around the world, including South Africa, Japan, and Canada, on their digital service journeys. Before that, I spent three years as a <a href="https://beeckcenter.georgetown.edu/person/aaron-snow/">Faculty Fellow</a> at the <a href="https://beeckcenter.georgetown.edu/">Georgetown University Beeck Center for Social Impact and Innovation</a>, and six months as its interim Executive Director. I'm currently on the <a href="https://egov.org.in/digit/">eGov DIGIT</a> Governance Council, the <a href="https://fwd50.com">FWD50</a> Advisory Board, and the Board of Directors of the Foundation for Public Code North America.</p>
-      <p>I got my start working on government technology in 2013 as a <a href="https://pif.gov/">Presidential Innovation Fellow</a>. Before entering government service, I developed software and managed product development for small and large enterprises, including Microsoft, and co-founded Daring Software, building the back-end for its flagship <a href="https://techcrunch.com/2013/03/01/arro-for-iphone-tells-you-what-to-buy-while-in-the-store-and-what-to-avoid/">Arro</a> shopping app.</p>
-      <p>I've posted a few articles on <a href="https://aaronsnow.net">my personal website</a>.</p>
-      <p>2026 projects include helping two national governments' digital agencies through the World Bank, and advising a U.S. grantmaking NGO.</p>
     </section>
 
     <section>
-      <h2>Get in touch</h2>
-      <p><a href="mailto:aaron@thekeyjar.com">Email</a> | <a href="https://linkedin.com/in/aaronsnow">LinkedIn</a></p>
+      <div class="section-inner">
+        <h2>Hi</h2>
+        <div class="prose bio">
+          <div class="photo"><img src="images/aaron.jpg" alt="Aaron Snow" width="96" height="96"></div>
+          <p>I'm Aaron Snow. I built and led digital service teams for two governments. In 2014 I co-founded and then led <a href="https://en.wikipedia.org/wiki/18F">18F</a>, the US government's in-house technology and design consultancy, and helped create and was the first Deputy Commissioner of the <a href="https://tts.gsa.gov">Technology Transformation Service</a>. From 2018-2021 I was the first CEO of the Government of Canada's <a href="https://aaronsnow.net/2021/10/13/the-canadian-digital-service-chapter-1.html">Canadian Digital Service</a>.</p>
+          <p>I spent last year as a Principal Advisor for <a href="https://aws.amazon.com/">AWS</a>, helping senior executives in governments around the world, including South Africa, Japan, and Canada, on their digital service journeys. Before that, I spent three years as a <a href="https://beeckcenter.georgetown.edu/person/aaron-snow/">Faculty Fellow</a> at the <a href="https://beeckcenter.georgetown.edu/">Georgetown University Beeck Center for Social Impact and Innovation</a>, and six months as its interim Executive Director. I'm currently on the <a href="https://egov.org.in/digit/">eGov DIGIT</a> Governance Council, the <a href="https://fwd50.com">FWD50</a> Advisory Board, and the Board of Directors of the Foundation for Public Code North America.</p>
+          <p>I got my start working on government technology in 2013 as a <a href="https://pif.gov/">Presidential Innovation Fellow</a>. Before entering government service, I developed software and managed product development for small and large enterprises, including Microsoft, and co-founded Daring Software, building the back-end for its flagship <a href="https://techcrunch.com/2013/03/01/arro-for-iphone-tells-you-what-to-buy-while-in-the-store-and-what-to-avoid/">Arro</a> shopping app.</p>
+          <p>I've posted a few articles on <a href="https://aaronsnow.net">my personal website</a>.</p>
+          <p>2026 projects include helping two national governments' digital agencies through the World Bank, and advising a U.S. grantmaking NGO.</p>
+        </div>
+      </div>
     </section>
-  </div>
 
-  <footer class="wrap">
-    The Key Jar LLC &middot; a Maryland limited liability company
+    <section>
+      <div class="section-inner contact">
+        <div>
+          <h2>Get in touch</h2>
+          <p><a href="mailto:aaron@thekeyjar.com">Email</a> | <a href="https://linkedin.com/in/aaronsnow">LinkedIn</a></p>
+        </div>
+        <svg class="onekey" aria-hidden="true" viewBox="0 0 64 24" fill="none" stroke="#C9722A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><g transform="matrix(0 1 1 0 0 0)"><circle cx="12" cy="12" r="9"/><path d="M12 21v39M12 46h8M12 54h8"/></g></svg>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="legal">
+        <p>&copy; 2026 The Key Jar LLC. The Key Jar&trade; and the five-key logo are trademarks of The Key Jar LLC.</p>
+      </div>
+    </div>
   </footer>
   <script data-goatcounter="https://thekeyjar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<
 </body>
 </html>
